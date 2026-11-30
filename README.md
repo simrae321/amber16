@@ -61,12 +61,6 @@ A little weight in the base helps it stay put while you play.
 
 The first build downloads the board support package and LVGL. It makes `build/amber16.bin`.
 
-### Sharing the board with a media player
-The flash is laid out (`partitions.csv`) so that the synth can share the board with a separate
-media-player firmware: the synth lives in the first slot and the player in two slots of its own.
-When a player is installed, the **♫** panel shows a **Media player** button that restarts the board
-into it. With no player installed, the button doesn't appear and nothing else changes.
-
 ## Tests
 `test/` holds tests that run on a PC with any C compiler (no board needed). Each file's first lines
 give the command, for example from `test/`:

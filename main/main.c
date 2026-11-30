@@ -17,7 +17,6 @@
 #include "audio_out.h"
 #include "ui.h"
 #include "patch.h"
-#include "switcher.h"
 #include "nvs_flash.h"
 #include "esp_heap_caps.h"
 
@@ -48,7 +47,6 @@ void app_main(void)
         nvs_flash_erase();
         nvs_flash_init();
     }
-    sw_boot(SW_SYNTH);                          /* step 36: started from the player? stay (switcher.h) */
     /* step 26b: internal RAM is tight, so the fixed, must-have users take theirs first: the USB host,
      * then the screen's draw buffers. The effects come after and take what's left (keeping a reserve
      * for I2S and the keyboard's transfers); what doesn't fit goes to PSRAM. */
@@ -63,7 +61,7 @@ void app_main(void)
     patch_init();
     if (disp) {
         ui_start();
-        board_brightness(100);  /* the BSP starts the backlight low: full, as the 7B player does (step 1b) */
+        board_brightness(100);  /* the BSP starts the backlight low: full */
     }
 
     if (!audio_out_start()) ESP_LOGE(TAG, "no sound output");

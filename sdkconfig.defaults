@@ -45,7 +45,3 @@ CONFIG_LV_FONT_MONTSERRAT_16=y
 CONFIG_LV_FONT_MONTSERRAT_22=y
 CONFIG_LV_FONT_MONTSERRAT_28=y
 CONFIG_LV_USE_FONT_COMPRESSED=y
-
-# Step 36: the bootloader keeps the media player's rollback after a bad web update working
-# (the player switches with the synth on one board: switcher.h)
-CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

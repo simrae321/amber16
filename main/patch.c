@@ -559,8 +559,8 @@ void patch_steps_watch(void)
     still = 0;
 }
 
-/* step 36: the patterns and volume not yet saved (they wait to settle), saved now, and every
- * save finished: before switching to the player, which restarts */
+/* the patterns and volume not yet saved (they wait to settle), saved now, and every save
+ * finished (for use before a restart) */
 void patch_flush(void)
 {
     if (!s_vol_live) return;                        /* step 37c: (nothing to save before the start) */

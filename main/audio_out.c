@@ -93,7 +93,7 @@ static void audio_task(void *arg)
 }
 
 /* Step 36: a PCM5122 (the IQaudio / Raspberry Pi DAC+) wired where the PCM5102A goes, plus SDA and SCL
- * on the board's I2C header. If one answers at 0x4C or 0x4D, set it up as the player does (step 47b):
+ * on the board's I2C header. If one answers at 0x4C or 0x4D, set it up as
  * a clock slave from BCK, I2S with 32-bit words, at 0 dB (the synth's volume is its own, digital). */
 static const char *s_dac_name = "PCM5102A";
 const char *audio_out_dac_name(void) { return s_dac_name; }

@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: 2026 S. Rae
  * SPDX-License-Identifier: Apache-2.0
  */
-/* The 7" touchscreen, through its BSP (as on the 7B player). */
+/* The 7" touchscreen, through its BSP. */
 #include "board.h"
 #include "bsp/esp-bsp.h"
 #include "bsp/display.h"

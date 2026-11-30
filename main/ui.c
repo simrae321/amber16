@@ -33,7 +33,6 @@
 #include "rec.h"
 #include "play.h"
 #include "drums.h"
-#include "switcher.h"
 static void refresh_steps_page(void);
 #ifdef ESP_PLATFORM
 #include "esp_app_desc.h"
@@ -170,7 +169,7 @@ void ui_midi(const midi_msg_t *m)
 #define C_KEY     0x262D34
 #define C_TEXT    0xE6EAEE
 #define C_DIM     0x8A949E
-#define C_ACCENT  0xFFAD2B                     /* the player's amber */
+#define C_ACCENT  0xFFAD2B                     /* amber */
 #define C_OK      0x4CD08A
 #define C_BLUE    0x6AB7FF                     /* also Part B's colour (step 17) */
 
@@ -2474,29 +2473,6 @@ static void stop_cb(lv_event_t *e)
     close_veil();
 }
 
-/* step 36: the media player, if it's in the flash too: twice within 4 s to switch (switcher.h) */
-static uint32_t s_sw_armed;
-static lv_obj_t *s_sw_btn;
-static void switch_cb(lv_event_t *e)
-{
-    (void)e;
-    uint32_t now = lv_tick_get();
-    if (!s_sw_armed || now - s_sw_armed > 4000) {
-        s_sw_armed = now ? now : 1;
-        lv_label_set_text(lv_obj_get_child(s_sw_btn, 0), "Tap again to switch");
-        return;
-    }
-    lv_label_set_text(lv_obj_get_child(s_sw_btn, 0), "Switching...");
-    lv_refr_now(NULL);
-    steps_play(false);                               /* the sequencer stopped, then everything saved */
-    patch_flush();
-    esp_err_t r = sw_switch();                       /* restarts into the player if it works */
-    s_sw_armed = 0;
-    lv_label_set_text(lv_obj_get_child(s_sw_btn, 0), LV_SYMBOL_LOOP "  Media player");
-    if (s_demo_status) lv_label_set_text(s_demo_status, r == ESP_ERR_NOT_FOUND ? "The media player isn't installed"
-                                                                         : "The media player's firmware didn't check out");
-}
-
 static void open_demos(lv_event_t *e)
 {
     (void)e;
@@ -2537,11 +2513,6 @@ static void open_demos(lv_event_t *e)
     s_demo_status = text(p, 512, 500, &lv_font_montserrat_16, C_ACCENT, s_file_msg);
     lv_obj_set_width(s_demo_status, 450);
     button(p, 980 - 140, 10, 120, 40, "Close", close_cb, NULL);
-    s_sw_armed = 0;
-    s_sw_btn = NULL;
-    char ver[32];
-    if (sw_other_installed(ver, sizeof ver))         /* step 36: only when it's there to switch to */
-        s_sw_btn = button(p, 980 - 140 - 250, 10, 240, 40, LV_SYMBOL_LOOP "  Media player", switch_cb, NULL);
 }
 
 /* ------------------------------------------------------------ recording to the card (step 27) */

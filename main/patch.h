@@ -35,7 +35,7 @@ bool patch_has_factory(int slot);            /* the slot came with a factory sou
  * slots the file has and leaves the others; settings missing from the file keep their defaults.
  * Both return how many patches, or -1, with a sentence for the screen in msg. */
 void patch_volume_watch(void);
-void patch_flush(void);                      /* step 36: save anything still waiting, now (before a switch) */
+void patch_flush(void);                      /* save anything still waiting, now, and wait until it's written */
 
 /* step 39: the keyboard guide's settings, kept with the others */
 typedef struct { uint8_t chords, root, scale, follow; } patch_guide_t;   /* chords: names shown; follow: the Seq pattern's key */

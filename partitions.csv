@@ -1,13 +1,5 @@
-# One board, two firmwares (synth step 36, player step 48): the synth and the media player both live
-# here, and each can start the other (switcher.h). The same table is in both projects.
-# nvs stays where it always was (0x9000), so both keep their settings: the synth's under "synth",
-# the player's under "media". The synth comes first, so `idf.py flash` from the synth project
-# writes it there; the player has two slots of its own for its web updates.
-# Uses 21 MB of the board's 32 MB.
+# Amber 16's flash: the settings store (patches, patterns, parts) and the synth.
 # Name,     Type, SubType, Offset,   Size
 nvs,        data, nvs,     0x9000,   0x6000
-otadata,    data, ota,     0xF000,   0x2000
-phy_init,   data, phy,     0x11000,  0x1000
-synth,      app,  ota_0,   0x20000,  7M
-player_a,   app,  ota_1,   ,         7M
-player_b,   app,  ota_2,   ,         7M
+phy_init,   data, phy,     0xF000,   0x1000
+factory,    app,  factory, 0x20000,  7M
