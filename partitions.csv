@@ -1,0 +1,5 @@
+# Amber 16's flash: the settings store (patches, patterns, parts) and the synth.
+# Name,     Type, SubType, Offset,   Size
+nvs,        data, nvs,     0x9000,   0x6000
+phy_init,   data, phy,     0xF000,   0x1000
+factory,    app,  factory, 0x20000,  7M
