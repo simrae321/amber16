@@ -41,7 +41,7 @@ panel.
 - **A USB MIDI keyboard** in the board's USB host port. Any class-compliant keyboard works. The knob,
   fader and pad mappings were made for an Arturia KeyLab Essential 49 mk3, and fader 9 (or CC 7) is
   the master volume.
-  An **Akai MPK Mini Play mk3** (on its factory setting, FAV 1) is recognised by name and its knobs
+  An **Akai MPK Mini Play mk3** is recognised by name and its knobs (as they send for its own sounds)
   set: Bank A Cutoff, Resonance, Filter env and LFO > filter; Bank B the amp envelope's attack,
   decay, sustain and release. Its pads play the drums as the KeyLab's do.
 - **A microSD card** (optional), for backups, recordings and MIDI files.
